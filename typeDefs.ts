@@ -18,9 +18,9 @@ export const typeDefs = `#graphql
         books:[Book]
     }
 
-    # type Mutation{
-
-    # }
+    type Mutation{
+       addBook(title:String!,publishedYear:Int,authorId:ID!):Book!
+    }
 
 
 `

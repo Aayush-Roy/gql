@@ -26,12 +26,25 @@ const data = {
 };
 export default data;
 export const resolvers = {
+    Author: {
+        books: (parent) => {
+            return data.books.filter(book => book.authorId === parent.id);
+        }
+    },
     Query: {
         authors: () => {
             return data.authors;
         },
         books: () => {
             return data.books;
+        }
+    },
+    Mutation: {
+        addBook: (parent, args, context, info) => {
+            console.log(args);
+            const newBook = { ...args, id: data.books.length + 1 };
+            data.books.push(newBook);
+            return newBook;
         }
     }
 };

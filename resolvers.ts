@@ -27,6 +27,11 @@ const data = {
 
 export default data;
 export const resolvers = {
+     Author: {
+    books: (parent:any) => {
+      return data.books.filter(book => book.authorId === parent.id);
+    }
+  },
     Query:{
         authors:()=>{
             return data.authors
@@ -35,5 +40,14 @@ export const resolvers = {
         books:()=>{
             return data.books
         }
+    },
+
+    Mutation:{
+      addBook:(parent:any,args:any,context:any,info:any)=>{
+        console.log(args);
+        const newBook = {...args,id:data.books.length+1};
+        data.books.push(newBook);
+        return newBook;
+      }
     }
 }
